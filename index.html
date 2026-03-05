@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AptiTest Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div id="app">
+
+    <!-- ══════════════ SCREEN: WELCOME ══════════════ -->
+    <div class="screen active" id="screen-welcome">
+      <div class="card welcome-card">
+
+        <div class="brand">
+          <div class="brand-hex">
+            <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+              <path d="M11 1L21 6.5V15.5L11 21L1 15.5V6.5L11 1Z" stroke="url(#hg)" stroke-width="1.5" fill="none"/>
+              <path d="M11 6L16 8.75V13.25L11 16L6 13.25V8.75L11 6Z" fill="url(#hg)" opacity="0.7"/>
+              <defs><linearGradient id="hg" x1="1" y1="1" x2="21" y2="21"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+            </svg>
+          </div>
+          <span class="brand-name">AptiTest <span class="brand-pro">Pro</span></span>
+        </div>
+
+        <div class="welcome-hero">
+          <h1 class="hero-title">Competitive<br/><span class="shine-text">Aptitude Platform</span></h1>
+          <p class="hero-sub">Join a live test room with your code, or log in as Admin to manage sessions.</p>
+        </div>
+
+        <div class="role-tabs">
+          <button class="role-tab active" id="tab-student" onclick="switchTab('student')">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 12c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            Student
+          </button>
+          <button class="role-tab" id="tab-admin" onclick="switchTab('admin')">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            Admin
+          </button>
+        </div>
+
+        <!-- Student Panel -->
+        <div id="panel-student">
+          <div class="field-group">
+            <label class="field-label">Your Name</label>
+            <div class="field-wrap">
+              <svg class="field-icon" width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="4.5" r="2.5" stroke="#a78bfa" stroke-width="1.3"/><path d="M1.5 12c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="#a78bfa" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <input type="text" id="student-name" class="field-input" placeholder="Enter your full name" autocomplete="off"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Room Code</label>
+            <div class="field-wrap">
+              <svg class="field-icon" width="13" height="13" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="5.5" width="9" height="7" rx="1.5" stroke="#a78bfa" stroke-width="1.3"/><path d="M4.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5" stroke="#a78bfa" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <input type="text" id="room-code-input" class="field-input field-mono" placeholder="e.g. APEX-4821" autocomplete="off" maxlength="9"/>
+            </div>
+          </div>
+          <p class="field-error" id="student-error"></p>
+          <button class="btn-primary" id="btn-join">
+            <span>Join Room</span>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M7.5 2.5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="panel-admin" style="display:none">
+          <div class="field-group">
+            <label class="field-label">Admin Password</label>
+            <div class="field-wrap">
+              <svg class="field-icon" width="13" height="13" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="5.5" width="9" height="7" rx="1.5" stroke="#06b6d4" stroke-width="1.3"/><path d="M4.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5" stroke="#06b6d4" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <input type="password" id="admin-pass" class="field-input" placeholder="Enter admin password" autocomplete="off"/>
+            </div>
+          </div>
+          <p class="field-error" id="admin-error"></p>
+          <button class="btn-primary btn-cyan" id="btn-admin-login">
+            <span>Access Admin Panel</span>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M7.5 2.5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════ SCREEN: ADMIN DASHBOARD ══════════════ -->
+    <div class="screen" id="screen-admin">
+      <div class="admin-shell">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+          <div class="sb-brand">
+            <div class="brand-hex small">
+              <svg width="14" height="14" viewBox="0 0 22 22" fill="none">
+                <path d="M11 1L21 6.5V15.5L11 21L1 15.5V6.5L11 1Z" stroke="url(#hg3)" stroke-width="1.5" fill="none"/>
+                <path d="M11 6L16 8.75V13.25L11 16L6 13.25V8.75L11 6Z" fill="url(#hg3)" opacity="0.7"/>
+                <defs><linearGradient id="hg3" x1="1" y1="1" x2="21" y2="21"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+              </svg>
+            </div>
+            <span>Admin</span>
+          </div>
+          <nav class="sb-nav">
+            <button class="sb-item active" data-tab="rooms" onclick="adminTab('rooms',this)">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+              Rooms
+            </button>
+            <button class="sb-item" data-tab="leaderboard" onclick="adminTab('leaderboard',this)">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5l1.4 4.3H13l-3.7 2.7 1.4 4.3L7 10.1l-3.7 2.7 1.4-4.3L1 5.8h4.6z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              Leaderboard
+            </button>
+            <button class="sb-item" data-tab="students" onclick="adminTab('students',this)">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="5" cy="4" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M1 12c0-2.209 1.791-4 4-4s4 1.791 4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M9.5 5.5a2 2 0 1 1 0-4M11.5 12c0-1.5-1-2.8-2.5-3.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+              Students
+            </button>
+          </nav>
+          <button class="sb-logout" onclick="adminLogout()">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M4.5 1.5H2A1.5 1.5 0 0 0 .5 3v7A1.5 1.5 0 0 0 2 11.5h2.5M8.5 9.5l3-3-3-3M11.5 6.5H5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Logout
+          </button>
+        </aside>
+
+        <!-- Main -->
+        <main class="admin-main">
+
+          <!-- ROOMS TAB -->
+          <div class="a-tab active" id="atab-rooms">
+            <div class="a-tab-hdr">
+              <div>
+                <h2 class="a-tab-title">Test Rooms</h2>
+                <p class="a-tab-sub">Create a room and share its code with students</p>
+              </div>
+              <button class="btn-create" id="btn-create-room">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                New Room
+              </button>
+            </div>
+
+            <div class="create-form" id="create-room-form" style="display:none">
+              <h3 class="form-ttl">New Room</h3>
+              <div class="field-group">
+                <label class="field-label">Room Name</label>
+                <input type="text" id="room-name-input" class="field-input" placeholder="e.g. Batch A — Morning Session"/>
+              </div>
+              <div class="form-btns">
+                <button class="btn-ghost" id="btn-cancel-create">Cancel</button>
+                <button class="btn-primary btn-sm" id="btn-confirm-create">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 6.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Create Room
+                </button>
+              </div>
+            </div>
+
+            <div id="rooms-list">
+              <div class="empty-state" id="no-rooms-msg">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="5" y="5" width="26" height="26" rx="5" stroke="rgba(255,255,255,0.1)" stroke-width="1.8"/><path d="M18 11v14M11 18h14" stroke="rgba(255,255,255,0.18)" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <p>No rooms yet. Create your first room above.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEADERBOARD TAB -->
+          <div class="a-tab" id="atab-leaderboard">
+            <div class="a-tab-hdr">
+              <div>
+                <h2 class="a-tab-title">Leaderboard</h2>
+                <p class="a-tab-sub">Top performers ranked by score</p>
+              </div>
+              <select class="room-select" id="lb-filter" onchange="renderLeaderboard()">
+                <option value="all">All Rooms</option>
+              </select>
+            </div>
+            <div id="lb-list"></div>
+          </div>
+
+          <!-- STUDENTS TAB -->
+          <div class="a-tab" id="atab-students">
+            <div class="a-tab-hdr">
+              <div>
+                <h2 class="a-tab-title">Student Results</h2>
+                <p class="a-tab-sub">All submitted test attempts</p>
+              </div>
+              <select class="room-select" id="st-filter" onchange="renderStudents()">
+                <option value="all">All Rooms</option>
+              </select>
+            </div>
+            <div id="st-list"></div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+
+    <!-- ══════════════ SCREEN: TEST ══════════════ -->
+    <div class="screen" id="screen-test">
+      <div class="card test-card">
+
+        <div class="test-topbar">
+          <div class="test-meta-left">
+            <span class="pill pill-violet" id="t-section">Section A</span>
+            <span class="pill pill-cyan" id="t-room-label">ROOM</span>
+          </div>
+          <div class="test-ctr">
+            <span class="mono" id="t-cur">1</span>
+            <span class="ctr-sep">/</span>
+            <span class="mono" id="t-tot">20</span>
+          </div>
+        </div>
+
+        <div class="prog-rail">
+          <div class="prog-bar" id="prog-bar"></div>
+        </div>
+        <div class="prog-labels">
+          <span class="mono-xs" id="prog-pct">0%</span>
+          <span class="mono-xs" id="prog-rem">20 left</span>
+        </div>
+
+        <div class="q-wrap">
+          <div class="q-num mono-xs" id="q-num">Q01</div>
+          <p class="q-body" id="q-body">Loading…</p>
+        </div>
+
+        <div class="opts-list" id="opts-list"></div>
+
+        <div class="test-foot">
+          <span class="hint" id="hint">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#a78bfa" stroke-width="1.1"/><path d="M6 5v3.5M6 3.5V4" stroke="#a78bfa" stroke-width="1.3" stroke-linecap="round"/></svg>
+            Select an option
+          </span>
+          <button class="btn-next" id="btn-next" disabled>
+            <span id="btn-next-lbl">Next</span>
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M6.5 2l4.5 4.5L6.5 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════ SCREEN: THANK YOU ══════════════ -->
+    <div class="screen" id="screen-thankyou">
+      <div class="card ty-card">
+        <div class="ty-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" stroke="url(#tyg)" stroke-width="2"/>
+            <path d="M14 24l7 7 13-14" stroke="url(#tyg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs><linearGradient id="tyg" x1="2" y1="2" x2="46" y2="46"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+          </svg>
+        </div>
+        <h2 class="ty-title">Test Submitted!</h2>
+        <p class="ty-name" id="ty-name">Well done!</p>
+        <p class="ty-msg">Your answers have been recorded successfully.<br/>Your instructor will share the results with you shortly.</p>
+        <div class="ty-badge">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1.5" y="4" width="9" height="7" rx="1.5" stroke="#a78bfa" stroke-width="1.1"/><path d="M3.5 4V3a2.5 2.5 0 0 1 5 0v1" stroke="#a78bfa" stroke-width="1.1" stroke-linecap="round"/></svg>
+          Room: <span id="ty-room" class="mono-xs">—</span>
+        </div>
+        <button class="btn-primary btn-ghost-violet" onclick="backToHome()">← Back to Home</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
